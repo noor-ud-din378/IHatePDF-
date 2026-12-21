@@ -8650,30 +8650,36 @@ process_document()
   </div>
 </div>
 <style>
-.goog-te-banner-frame.skiptranslate,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
-body{top:0!important}
-#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip{display:none!important}
-.goog-text-highlight{background:none!important;box-shadow:none!important}
-#ih-translate-float{position:fixed;bottom:22px;right:22px;z-index:99999;font-family:Inter,system-ui,sans-serif}
-#ih-translate-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#4F46E5;border:1px solid #e2e8f0;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(15,23,42,.12);transition:.2s}
-#ih-translate-btn:hover{background:#4F46E5;color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,.25)}
-#ih-translate-btn svg{width:18px;height:18px}
-#ih-lang-menu{position:absolute;bottom:54px;right:0;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 12px 40px rgba(15,23,42,.15);padding:10px;min-width:210px}
-#ih-lang-select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;color:#0f172a;background:#fff;outline:none}
-#ih-lang-select:focus{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+#ih-lang-select{display:none!important}
+#ih-lang-search{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;outline:none;margin-bottom:8px;box-sizing:border-box}
+#ih-lang-search:focus{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+#ih-lang-list{max-height:240px;overflow-y:auto;display:grid;gap:4px}
+#ih-lang-list button{width:100%;text-align:left;padding:9px 10px;border:none;background:#fff;border-radius:8px;font-size:13px;cursor:pointer;color:#0f172a}
+#ih-lang-list button:hover{background:#4F46E5;color:#fff}
 </style>
 <script>
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element')}
 (function(){
-  const btn=document.getElementById('ih-translate-btn'),menu=document.getElementById('ih-lang-menu'),select=document.getElementById('ih-lang-select');
-  btn.addEventListener('click',()=>{const h=menu.hasAttribute('hidden');if(h){menu.removeAttribute('hidden');btn.setAttribute('aria-expanded','true')}else{menu.setAttribute('hidden','');btn.setAttribute('aria-expanded','false')}});
-  document.addEventListener('click',e=>{if(!document.getElementById('ih-translate-float').contains(e.target)){menu.setAttribute('hidden','');btn.setAttribute('aria-expanded','false')}});
-  select.addEventListener('change',function(){
-    const lang=this.value;if(!lang) return;
+  const search=document.getElementById('ih-lang-search');
+  const list=document.getElementById('ih-lang-list');
+  const menu=document.getElementById('ih-lang-menu');
+  const btn=document.getElementById('ih-translate-btn');
+  document.querySelectorAll('#ih-lang-select option').forEach((o,i)=>{
+    if(i>0){let b=document.createElement('button');b.type='button';b.dataset.lang=o.value;b.textContent=o.text;list.appendChild(b);}
+  });
+  search.addEventListener('input',()=>{
+    const q=search.value.toLowerCase().trim();
+    list.querySelectorAll('button').forEach(b=>{
+      b.style.display=!q||b.textContent.toLowerCase().startsWith(q)?'':'none';
+    });
+  });
+  list.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-lang]');
+    if(!b)return;
+    const lang=b.dataset.lang;
     const combo=document.querySelector('.goog-te-combo');
-    if(combo){combo.value=lang;combo.dispatchEvent(new Event('change'))}
-    else{document.cookie='googtrans=/en/'+lang+';path=/';document.cookie='googtrans=/en/'+lang+';path=/;domain='+location.hostname;location.reload()}
-    menu.setAttribute('hidden','');
+    if(combo){combo.value=lang;combo.dispatchEvent(new Event('change'));}
+    else{document.cookie='googtrans=/en/'+lang+';path=/';document.cookie='googtrans=/en/'+lang+';path=/;domain='+location.hostname;location.reload();}
+    menu.setAttribute('hidden','');btn.setAttribute('aria-expanded','false');
   });
 })();
 </script>
