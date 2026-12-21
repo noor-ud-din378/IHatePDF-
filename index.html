@@ -8538,8 +8538,9 @@ process_document()
     <span>Language</span>
   </button>
   <div id="ih-lang-menu" hidden>
-    <input type="text" placeholder="Search..." oninput="let v=this.value.toLowerCase();document.querySelectorAll('#ih-lang-select option').forEach((o,i)=>o.hidden=i>0&&!o.text.toLowerCase().startsWith(v))" style="width:100%;padding:6px;margin-bottom:5px;border:1px solid #2563eb;border-radius:6px;">
-    <select id="ih-lang-select" aria-label="Select language">
+    <input type="text" id="ih-lang-search" placeholder="Search language..." autocomplete="off">
+<div id="ih-lang-list"></div>
+     <select id="ih-lang-select" aria-label="Select language">
       <option value="">Select Language</option>
       <option value="en">English</option>
       <option value="af">Afrikaans</option>
